@@ -269,17 +269,18 @@ fun SignInScreen(
         (settings.warehouseModeEnabled && settings.warehouseState == 2)
     )
     val isDarkMode = stageMembers.isEmpty() || isMeetingActive
-    val validMidChar = settings.darkPanelSplitChar
-    val nextChar = if (validMidChar < 'Z') (validMidChar + 1) else 'Z'
+    val sortedVisitors = visitors.sortedBy { it.name.trim().lowercase() }
+    val midPoint = (sortedVisitors.size + 1) / 2
+    val visitorsLeft = sortedVisitors.take(midPoint)
+    val visitorsRight = sortedVisitors.drop(midPoint)
 
-    val visitorsLeft = visitors.filter { e ->
-        val ch = e.name.trim().firstOrNull()?.uppercaseChar() ?: 'A'
-        ch <= validMidChar
-    }
-    val visitorsRight = visitors.filter { e ->
-        val ch = e.name.trim().firstOrNull()?.uppercaseChar() ?: 'A'
-        ch > validMidChar
-    }
+    val leftStart = visitorsLeft.firstOrNull()?.name?.trim()?.firstOrNull()?.uppercaseChar() ?: 'A'
+    val leftEnd = visitorsLeft.lastOrNull()?.name?.trim()?.firstOrNull()?.uppercaseChar() ?: leftStart
+    val leftRangeStr = if (leftStart == leftEnd) "$leftStart" else "$leftStart-$leftEnd"
+
+    val rightStart = visitorsRight.firstOrNull()?.name?.trim()?.firstOrNull()?.uppercaseChar() ?: 'A'
+    val rightEnd = visitorsRight.lastOrNull()?.name?.trim()?.firstOrNull()?.uppercaseChar() ?: rightStart
+    val rightRangeStr = if (rightStart == rightEnd) "$rightStart" else "$rightStart-$rightEnd"
 
     Surface(
         modifier = Modifier
@@ -726,7 +727,7 @@ fun SignInScreen(
                 // Left Panel
                 Column(modifier = Modifier.weight(leftWeight)) {
                     val leftText = if (isDarkMode) {
-                        (settings.leftHeading.ifBlank { "Members / Visitors" }) + " (A-$validMidChar)"
+                        (settings.leftHeading.ifBlank { "Members / Visitors" }) + " ($leftRangeStr)"
                     } else {
                         settings.leftHeading.ifBlank { "Members / Visitors" }
                     }
@@ -792,9 +793,9 @@ fun SignInScreen(
                                         }
                                     }
                                     if (isDarkMode) {
-                                        // Watermark A-ValidMidChar
+                                        // Watermark LeftRangeStr
                                         Text(
-                                            text = "A-$validMidChar",
+                                            text = leftRangeStr,
                                             fontSize = 80.sp,
                                             fontWeight = FontWeight.Black,
                                             color = Color.Black.copy(alpha = 0.05f),
@@ -822,7 +823,7 @@ fun SignInScreen(
                 // Right Panel
                 Column(modifier = Modifier.weight(rightWeight)) {
                     val rightText = if (isDarkMode) {
-                        (settings.leftHeading.ifBlank { "Members / Visitors" }) + " ($nextChar-Z)"
+                        (settings.leftHeading.ifBlank { "Members / Visitors" }) + " ($rightRangeStr)"
                     } else {
                         settings.rightHeading.ifBlank { "Cast" }
                     }
@@ -887,9 +888,9 @@ fun SignInScreen(
                                                 }
                                             }
                                         }
-                                        // Watermark NextChar-Z
+                                        // Watermark RightRangeStr
                                         Text(
-                                            text = "$nextChar-Z",
+                                            text = rightRangeStr,
                                             fontSize = 80.sp,
                                             fontWeight = FontWeight.Black,
                                             color = Color.Black.copy(alpha = 0.05f),

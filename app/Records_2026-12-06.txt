@@ -1,6 +1,6 @@
 Sign-In Records for 06-12-2026 (Previous 24hrs)
-Generated at: 08:00:37 (Single daily file updated in place)
+Generated at: 11:57:36 (Single daily file updated in place)
 -----------------------------------------------------------------
 Name                      Role/Loc             Date         In       Out      Reg         
-Alice Smith               Director             07-12-2026   09:00    12:00    AB12 CDE    
-Bob Jones                 Cast                 06-12-2026   10:00    14:00    XY65 ZW     
+Alice Smith               Director             07-12-2026   09:57    12:57    AB12 CDE    
+Bob Jones                 Cast                 06-12-2026   10:57    14:57    XY65 ZW     
