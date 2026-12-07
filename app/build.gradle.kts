@@ -26,8 +26,8 @@ android {
         applicationId = "stu.gpt.signing"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6
-        versionName = "5.1"
+        versionCode = 10
+        versionName = "5.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

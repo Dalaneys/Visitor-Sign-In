@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Sign-In v5.0"
+rootProject.name = "Sign-In v5.5"
 include(":app")

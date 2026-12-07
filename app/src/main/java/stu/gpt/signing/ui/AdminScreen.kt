@@ -742,7 +742,7 @@ fun AdminScreen(
             }
 
             Text(
-                text = "Created by Stu Sorrell, v5.0.2026.11",
+                text = "Created by Stu Sorrell, v5.5.2026.11",
                 fontSize = 16.sp,
                 fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                 color = Color.Gray,

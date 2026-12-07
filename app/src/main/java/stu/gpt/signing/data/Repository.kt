@@ -42,7 +42,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 
 object Repository {
-    const val VERSION = "v5.0"
+    const val VERSION = "v5.5"
     private lateinit var appContext: Context
     private val repositoryScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private const val PREFS_NAME = "signing_prefs"

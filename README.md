@@ -1,4 +1,4 @@
-# Sign-In v5.1 – User & Technical Guide
+# Sign-In v5.5 – User & Technical Guide
 
 This guide explains how to use and maintain the Sign-In application.
 
@@ -27,7 +27,7 @@ This guide explains how to use and maintain the Sign-In application.
   - **Guest Sorting:** Guest visitors are always pinned to the **top** of both Role and Location sections.
   - **Live Mode (With Cast):** Visitors are listed on the left (with a separating bar between Role and Youth/Location entries), and Cast is on the right.
   - **Righthand Column Display (Cast List Panel):** When enabled in Admin, long cast lists (e.g., 39+ members) are organized into 2 side-by-side columns with abbreviated names (`First LastInitial.`). Tile height auto-scales dynamically (~4.8% of panel height, clamped between 40–60 dp, or down to 34 dp when fitting up to 20 members per side) so both sides show up to 20 members entirely without scrolling.
-  - **Dark Mode / Meeting Mode:** When no cast list is loaded, or when Meeting mode is active, visitors are dynamically split across Left and Right panels based on the median alphabetical letter of the uploaded Members database (e.g., A-M and N-Z), displayed as `Members/Visitors (A-M)` and `Members/Visitors (N-Z)`. When Meeting mode is active, the header defaults to the default title (Titles cell B2).
+  - **Dark Mode / Meeting Mode:** When no cast list is loaded, or when Meeting mode is active, visitors are dynamically split across Left and Right panels based on a rank-based 50/50 count-based alphabetical split, displaying dynamic initials in headers and watermarks (e.g., `(A-M)` and `(N-Z)`).
 
 ---
 
@@ -64,10 +64,10 @@ This guide explains how to use and maintain the Sign-In application.
 
 - **[Automation, Logs & Retention]**
   - **Daily Maintenance & Auto Signout:** Scheduled at your choice (default **04:00**) to sign out everyone and refresh databases.
-  - **Log Save Folder Subfolders:** All external files are organized into dedicated subfolders:
-    - **`Records/Records_YYYY-MM-DD.txt`**: Daily attendance records for the operational 24-hour day (04:01 AM to 04:00 AM next day).
-    - **`Admin Logs/Admin_logs_YYYY-MM-DD.txt`**: System and administrative event logs.
-    - **`Admin Logs/Battery_YYYY-MM-DD.txt`**: Hourly battery status logs featuring visual ASCII progress bars (`[██████████          ] 50%`).
+  - **Log Save Folder Subfolders (3 Separate Subfolders):** All external files are organized into dedicated subfolders for clean access control:
+    - **`Records/Records_YYYY-MM-DD.txt`**: Daily attendance records.
+    - **`Admin logs/Admin_logs_YYYY-MM-DD.txt`**: System and administrative event logs.
+    - **`Battery/Battery_YYYY-MM-DD.txt`**: Hourly battery status logs featuring visual ASCII progress bars (`[██████████          ] 50%`).
   - **Log File Retention & Storage:** 
     - **Retention**: Admin logs and sign-in records are retained for **30 days** (older files are pruned). Battery logs are retained according to **Battery.Cell(B10)** (`0–7` days, default `3`). If set to `0`, logging is disabled and a daily `"Battery Level Monitoring off"` message is logged.
     - **Storage Consumption:** Extremely lightweight, consuming **less than 20 MB total**.
@@ -78,7 +78,7 @@ This guide explains how to use and maintain the Sign-In application.
 
 ## Battery Monitoring System & Email Test
 
-Sign-In v5.1 features a robust, automated battery monitoring system designed to protect continuous-operation sign-in tablets from unexpected shutdowns.
+Sign-In v5.5 features a robust, automated battery monitoring system designed to protect continuous-operation sign-in tablets from unexpected shutdowns.
 
 - **Real-Time Monitoring:** Uses Android's `BroadcastReceiver` (`Intent.ACTION_BATTERY_CHANGED`) to track percentage (`0–100%`) and charging state in real time.
 - **Admin Control & Settings Workbook Integration:**
@@ -88,10 +88,10 @@ Sign-In v5.1 features a robust, automated battery monitoring system designed to 
   - **Level 1 (Admin Log Warning / Battery ≤ Admin Level, e.g., 30%):** Logs a warning in Logcat (`SignInBattery`) and records an Admin Event log (`Repository.logAdminEvent`).
   - **Level 2 (Critical Threshold / Battery ≤ Admin Level - 10, e.g., 20%):** Displays a light yellow warning banner (`BatteryStatusBanner`, `Color(0xFFFFF9C4)`) reading `"Battery Level at [X]% - Check Connections"`.
   - **Level 3 (Critical Email Level / Battery ≤ Email Level, e.g., 12%):** Displays a bright yellow banner with red border and bold red text (`Color(0xFFFED101)`) reading `"Battery Level at [X]% - Check Connections, Tech Contacted"` and automatically dispatches a high-priority critical SMTP email warning (`Repository.sendBackgroundEmail`, `X-Priority: 1`, `Importance: High`) to the designated recipient.
-- **Hourly Battery Logging:** Every hour, the app records the battery percentage, charge status, and a visual ASCII graph into `Battery_YYYY-MM-DD.txt`.
+- **Hourly Battery Logging:** Every hour, the app records the battery percentage, charge status, and a visual ASCII graph into `Battery/Battery_YYYY-MM-DD.txt`.
 - **Email Test Button in Admin:** Tap the yellow **EMAIL TEST** button in the Admin footer to immediately send a high-priority test email using Cell B4 and SMTP configuration from the **Settings** workbook.
 - **Charging Reset:** When the tablet is plugged in (`isPluggedIn == true`), all warning banners are hidden and internal triggers reset automatically.
-- **OEM Battery Optimization Note:** On certain tablets (Samsung, Lenovo, etc.), OEM background managers may terminate apps. Go to **Settings > Apps > Sign-In v5.1 > Battery**, set it to **"Unrestricted"**, and enable **Auto-start / Allow background activity**.
+- **OEM Battery Optimization Note:** On certain tablets (Samsung, Lenovo, etc.), OEM background managers may terminate apps. Go to **Settings > Apps > Sign-In v5.5 > Battery**, set it to **"Unrestricted"**, and enable **Auto-start / Allow background activity**.
 
 ---
 
@@ -101,4 +101,4 @@ Sign-In v5.1 features a robust, automated battery monitoring system designed to 
 - **Architecture:** `Repository.kt` as Single Source of Truth.
 - **Persistence:** All databases are persisted locally in JSON format to ensure offline availability.
 - **Excel Processing:** Powered by **Apache POI**. All data files are expected in Documents.
-- **Footer Branding:** Created by Stu Sorrell, v5.1.2026.11
+- **Footer Branding:** Created by Stu Sorrell, v5.5.2026.11
