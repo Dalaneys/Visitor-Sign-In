@@ -1,0 +1,7 @@
+Sign-In Records for 28-11-2026 (Previous 24hrs)
+Generated at: 15:51:07 (Single daily file updated in place)
+-----------------------------------------------------------------
+Name                      Role/Loc             Date         In       Out      Reg         
+Alice Smith               Director             30-11-2026   09:51    12:51    AB12 CDE    
+Bob Jones                 Cast                 29-11-2026   10:51    14:51    XY65 ZW     
+Charlie Brown             Stage Crew           28-11-2026   11:51    15:51                

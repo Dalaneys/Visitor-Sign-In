@@ -1,0 +1,14 @@
+Sign-In Records for 30-11-2026 (Operational Day: 04:01 AM to 04:00 AM next day)
+Generated at: 17:00:00 (10 Sample Sign-In/Sign-Out Records)
+---------------------------------------------------------------------------
+Name                      Role/Loc             Date         In       Out      Reg         
+Alice Smith               Director             30-11-2026   08:15    12:30    AB12 CDE    
+Bob Jones                 Cast                 30-11-2026   08:30    13:45    XY65 ZW     
+Charlie Brown             Stage Crew           30-11-2026   09:00    15:00                
+Diana Prince              Cast                 30-11-2026   09:15    16:30    BAT 999     
+Ethan Hunt                Cast                 30-11-2026   09:30    17:15    MIM 404     
+Fiona Gallagher           Understudy           30-11-2026   10:00    18:00    CHI 123     
+George Lucas              Lighting             30-11-2026   10:15    18:30                
+Hannah Abbott             Sound                30-11-2026   10:30    19:00    SND 007     
+Ian Malcolm               Cast                 30-11-2026   11:00    19:30    DIN 010     
+Jane Doe                  Guest                30-11-2026   11:30    12:00    GUEST 1     

@@ -757,7 +757,7 @@ fun SignInScreen(
                                 Box(modifier = Modifier.fillMaxSize()) {
                                     Column(modifier = Modifier.fillMaxSize()) {
                                         if (roleVis.isNotEmpty()) {
-                                            val maxRolesHeight = if (locVis.isNotEmpty()) totalHeight * 0.75f else totalHeight
+                                            val maxRolesHeight = if (locVis.isNotEmpty()) totalHeight * 0.70f else totalHeight
                                             Box(modifier = Modifier.heightIn(max = maxRolesHeight)) {
                                                 LazyColumn(
                                                     modifier = Modifier.fillMaxWidth(),
@@ -853,7 +853,7 @@ fun SignInScreen(
                                     Box(modifier = Modifier.fillMaxSize()) {
                                         Column(modifier = Modifier.fillMaxSize()) {
                                             if (roleVisRight.isNotEmpty()) {
-                                                val maxRolesHeight = if (locVisRight.isNotEmpty()) totalHeight * 0.75f else totalHeight
+                                                val maxRolesHeight = if (locVisRight.isNotEmpty()) totalHeight * 0.70f else totalHeight
                                                 Box(modifier = Modifier.heightIn(max = maxRolesHeight)) {
                                                     LazyColumn(
                                                         modifier = Modifier.fillMaxWidth(),
